@@ -23,7 +23,7 @@ read -p "Enter your Space name (e.g., text-to-sql-gemini): " SPACE_NAME
 # Set Hugging Face remote
 echo ""
 echo "🔗 Adding Hugging Face remote..."
-SPACE_URL="https://huggingface.co/spaces/Vimal9999/IntelliQuery"
+SPACE_URL="https://huggingface.co/spaces/$HF_USERNAME/$SPACE_NAME"
 
 # Remove existing space remote if it exists
 git remote remove space 2>/dev/null
@@ -54,6 +54,16 @@ git add .
 git commit -m "Deploy to Hugging Face Spaces"
 echo "✅ Changes committed"
 
+# Check current branch and create main if needed
+CURRENT_BRANCH=$(git branch --show-current)
+if [ "$CURRENT_BRANCH" != "main" ]; then
+    echo ""
+    echo "📌 Current branch: $CURRENT_BRANCH"
+    echo "🔄 Creating/switching to main branch..."
+    git branch -M main
+    echo "✅ Switched to main branch"
+fi
+
 # Push to Hugging Face
 echo ""
 echo "🚀 Pushing to Hugging Face Spaces..."
@@ -63,6 +73,22 @@ echo "    Password: Your Hugging Face token (get from https://huggingface.co/set
 echo ""
 
 git push --force space main
+
+# Check if push was successful
+if [ $? -eq 0 ]; then
+    echo ""
+    echo "✅ Push successful!"
+else
+    echo ""
+    echo "❌ Push failed! Troubleshooting tips:"
+    echo "   1. Check your Hugging Face token has 'write' permissions"
+    echo "   2. Ensure Space exists: $SPACE_URL"
+    echo "   3. Verify credentials are correct"
+    echo ""
+    echo "🔧 Alternative: Try manual push with authentication:"
+    echo "   git push https://YOUR_USERNAME:YOUR_TOKEN@huggingface.co/spaces/$HF_USERNAME/$SPACE_NAME main"
+    exit 1
+fi
 
 echo ""
 echo "✅ Deployment complete!"
