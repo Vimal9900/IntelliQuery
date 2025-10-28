@@ -1,3 +1,45 @@
+# Environment and secrets
 .env
+*.env.local
+
+# Databases (except sample databases in databases/ folder)
 *.db
+!databases/*.db
+
+# OS files
 .DS_Store
+Thumbs.db
+
+# Uploads folder (user uploaded files - can be large)
+uploads/
+*.csv
+*.xlsx
+*.xls
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Cache files
+*.cache
+*.pkl
+query_cache.pkl
+cache_*.pkl
+
+# Logs
+*.log
+logs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Large files
+*.zip
+*.tar.gz
+*.rar
