@@ -1,0 +1,38 @@
+{
+  "605b7571f751959babb40838782e3b47": {
+    "sql": "SELECT * FROM STUDENT LIMIT 5",
+    "db_path": "databases/student.db",
+    "timestamp": "2025-10-28T21:10:10.199452",
+    "result_count": 5,
+    "execution_time": 4.0353968143463135,
+    "hits": 0,
+    "last_accessed": "2025-10-28T21:10:10.199470"
+  },
+  "15572b4c343867150dfd55a44660c65c": {
+    "sql": "SELECT * FROM STUDENT WHERE CLASS = 'Computer Science';",
+    "db_path": "databases/student.db",
+    "timestamp": "2025-10-28T21:10:53.215888",
+    "result_count": 8,
+    "execution_time": 3.7644710540771484,
+    "hits": 0,
+    "last_accessed": "2025-10-28T21:10:53.215904"
+  },
+  "259dde184ee3684afbd8872e029b4102": {
+    "sql": "SELECT T1.CLASS, T1.NAME\nFROM STUDENT AS T1 JOIN (SELECT CLASS, avg(MARKS) AS avg_marks FROM STUDENT",
+    "db_path": "databases/student.db",
+    "timestamp": "2025-10-28T21:13:00.780541",
+    "result_count": 1,
+    "execution_time": 11.1178879737854,
+    "hits": 0,
+    "last_accessed": "2025-10-28T21:13:00.780567"
+  },
+  "3db63b6a92b3a56154b904b6be7d687b": {
+    "sql": "SELECT ID, NAME, CLASS, SECTION, MARKS, AGE FROM STUDENT ORDER BY MARKS DESC LIMIT 5",
+    "db_path": "databases/student.db",
+    "timestamp": "2025-10-28T21:34:20.122208",
+    "result_count": 5,
+    "execution_time": 8.258724689483643,
+    "hits": 1,
+    "last_accessed": "2025-10-28T21:35:14.276964"
+  }
+}
